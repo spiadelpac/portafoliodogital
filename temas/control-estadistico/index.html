@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Control Estadístico de Procesos — gráficos X̄ y R, teoría, ejercicio y calculadora">
+  <title>Control Estadístico de Procesos | Portafolio Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+  <div id="site-navbar"></div>
+
+  <header class="topic-hero">
+    <div class="container">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb mb-3">
+          <li class="breadcrumb-item"><a href="../../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active">Control Estadístico de Procesos</li>
+        </ol>
+      </nav>
+      <h1 class="display-6 fw-bold mb-2">Control Estadístico de Procesos</h1>
+      <p class="lead mb-0 opacity-90">Gráficos de control \(\bar{X}\) y \(R\) para detectar si un proceso está bajo control estadístico.</p>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="flex-grow-1 py-4">
+    <div class="container">
+      <ul class="nav nav-pills nav-fill flex-column flex-sm-row gap-2 mb-4" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pane-teoria" type="button"><i class="bi bi-book me-1"></i>Teoría</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-ejercicio" type="button"><i class="bi bi-pencil-square me-1"></i>Ejercicio resuelto</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-interpretacion" type="button"><i class="bi bi-chat-square-text me-1"></i>Interpretación</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-calculadora" type="button"><i class="bi bi-calculator me-1"></i>Calculadora</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Teoría -->
+        <div class="tab-pane fade show active" id="pane-teoria">
+          <div class="card border-0 shadow-sm mb-4"><div class="card-body p-4">
+            <h2 class="h4 text-primary font-serif mb-3">¿Qué es el control estadístico de procesos?</h2>
+            <p>El <strong>control estadístico de procesos (CEP)</strong> usa gráficos para monitorear la calidad en el tiempo. Se registran muestras periódicas y se calculan el promedio \(\bar{X}\) y el rango \(R\) de cada subgrupo para detectar variaciones anormales.</p>
+            <div class="callout callout-key"><div class="callout-title text-info"><i class="bi bi-lightbulb me-1"></i>Idea clave</div>
+            <p class="mb-0 small">Si todos los puntos caen dentro de los límites de control, las variaciones son <em>comunes</em> del proceso. Un punto fuera sugiere una <em>causa especial</em> que conviene investigar.</p></div>
+          </div></div>
+
+          <div class="card border-0 shadow-sm mb-4"><div class="card-body p-4">
+            <h3 class="h5 text-primary mb-3">Formulación general</h3>
+            <p class="small mb-3">Con \(m\) muestras de tamaño \(n\). Las constantes \(A_2\), \(D_3\) y \(D_4\) se obtienen de tablas estadísticas según \(n\) (no se calculan a mano).</p>
+            <p class="small fw-semibold mb-2">Estadísticos centrales</p>
+            <div class="formula-stack mb-3">
+              <div class="formula-box text-center py-2 mb-2">\[\bar{\bar{X}} = \frac{\sum \bar{X}_i}{m}\]</div>
+              <div class="formula-box text-center py-2 mb-0">\[\bar{R} = \frac{\sum R_i}{m}\]</div>
+            </div>
+            <p class="small fw-semibold mb-2">Límites del gráfico \(\bar{X}\)</p>
+            <div class="formula-stack mb-3">
+              <div class="formula-box text-center py-2 mb-2">\[LCS_{\bar{X}} = \bar{\bar{X}} + A_2 \bar{R}\]</div>
+              <div class="formula-box text-center py-2 mb-2">\[LC_{\bar{X}} = \bar{\bar{X}}\]</div>
+              <div class="formula-box text-center py-2 mb-0">\[LCI_{\bar{X}} = \bar{\bar{X}} - A_2 \bar{R}\]</div>
+            </div>
+            <p class="small fw-semibold mb-2">Límites del gráfico \(R\)</p>
+            <div class="formula-stack mb-0">
+              <div class="formula-box text-center py-2 mb-2">\[LCS_R = D_4 \bar{R}\]</div>
+              <div class="formula-box text-center py-2 mb-2">\[LC_R = \bar{R}\]</div>
+              <div class="formula-box text-center py-2 mb-0">\[LCI_R = D_3 \bar{R}\]</div>
+            </div>
+            <p class="small mt-3 mb-0 text-muted">¿No recuerdas qué significa algún símbolo? Consulta el <strong>glosario</strong> al final de esta pestaña.</p>
+          </div></div>
+
+          <div data-glossary-id="spc"></div>
+        </div>
+
+        <!-- Ejercicio -->
+        <div class="tab-pane fade" id="pane-ejercicio">
+          <div class="card border-0 shadow-sm mb-4"><div class="card-body p-4">
+            <h2 class="h5 text-primary font-serif mb-2">Ejercicio resuelto — Corte de precisión de alambre</h2>
+            <p class="mb-2">Una línea de producción corta alambre en tramos de longitud objetivo. Para vigilar la precisión, cada hora se miden <strong>4 piezas al azar</strong> y se anotan:</p>
+            <ul class="small mb-3 ps-3">
+              <li><strong>X̄</strong> — promedio de las 4 mediciones de esa hora</li>
+              <li><strong>R</strong> — diferencia entre la pieza más larga y la más corta del subgrupo</li>
+            </ul>
+            <p class="small text-muted mb-3">Al final del turno hay <strong>24 filas</strong> (24 horas). Con esos datos construiremos los gráficos de control y verificaremos si el proceso está bajo control.</p>
+            <div class="accordion accordion-flush" id="spc-data-accordion">
+              <div class="accordion-item border rounded">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed py-2 small fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#spc-data-collapse">
+                    <i class="bi bi-table me-2"></i>Ver tabla completa — 24 muestras (X̄ y R)
+                  </button>
+                </h3>
+                <div id="spc-data-collapse" class="accordion-collapse collapse" data-bs-parent="#spc-data-accordion">
+                  <div class="accordion-body p-0">
+                    <div class="table-responsive spc-sample-table" style="max-height:280px">
+                      <table class="table table-sm table-bordered table-striped mb-0 small">
+                        <thead class="table-light sticky-top"><tr><th>Hora</th><th>X̄</th><th>R</th></tr></thead>
+                        <tbody id="spc-exercise-data-body"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="card border-0 shadow-sm exercise-guide-card sticky-top">
+                <div class="card-header bg-light py-3">
+                  <h2 class="h6 mb-0 fw-semibold"><i class="bi bi-clipboard-data me-2 text-primary"></i>Datos del control</h2>
+                  <p class="small text-muted mb-0 mt-1">Valores y límites del ejercicio. Se resaltan según el paso activo.</p>
+                </div>
+                <div class="card-body p-3">
+                  <div class="prog-ref-panel">
+                    <div class="prog-fn-card" data-ref="ctx">24 muestras · \(n = 4\) · corte de alambre</div>
+                    <div class="prog-fn-card" data-ref="sample-data">Tabla: 24 pares \((\bar{X}, R)\) del turno</div>
+                    <div class="prog-fn-card" data-ref="const">\(A_2 = 0.729\), \(D_3 = 0\), \(D_4 = 2.282\)</div>
+                    <div class="prog-fn-card prog-fn-card--obj" data-ref="xbarbar">\(\bar{\bar{X}} = 2.972\)</div>
+                    <div class="prog-fn-card prog-fn-card--obj" data-ref="rbar">\(\bar{R} = 1.015\)</div>
+                    <div class="prog-fn-card prog-fn-card--constraint" data-ref="lim-x">Límites \(\bar{X}\): 2.231 · 2.972 · 3.712</div>
+                    <div class="prog-fn-card prog-fn-card--constraint" data-ref="lim-r">Límites \(R\): 0 · 1.015 · 2.317</div>
+                    <div class="prog-fn-card" data-ref="check">\(\bar{X}\): 2.64–3.39 ✔ · \(R\): 0.32–1.58 ✔</div>
+                    <div class="prog-fn-card prog-fn-card--result" data-ref="result">Proceso bajo control estadístico</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-sm exercise-guide-panel sticky-top">
+                <div class="card-header bg-primary text-white py-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold">Guía paso a paso</span>
+                    <span class="small opacity-75" id="exercise-step-counter">Paso 1 de 8</span>
+                  </div>
+                  <div class="progress exercise-progress" style="height:4px">
+                    <div class="progress-bar bg-white" id="exercise-step-progress" style="width:12.5%"></div>
+                  </div>
+                </div>
+                <div class="card-body p-4">
+                  <div class="exercise-step-list mb-3" id="exercise-step-list"></div>
+                  <h3 class="h6 fw-semibold text-primary mb-3" id="exercise-step-title">Paso 1</h3>
+                  <div id="exercise-step-panel"></div>
+                  <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="exercise-prev" disabled>← Anterior</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="exercise-next">Siguiente →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interpretación -->
+        <div class="tab-pane fade" id="pane-interpretacion">
+          <div class="card border-0 shadow-sm"><div class="card-body p-4">
+            <h2 class="h4 text-primary font-serif mb-3">Interpretación</h2>
+            <p>Al construir los gráficos \(\bar{X}\) y \(R\), <strong>todos los valores quedan dentro de los límites de control</strong>. El proceso de corte de alambre está bajo control estadístico.</p>
+            <p>Las variaciones observadas (promedios entre 2.64 y 3.39; rangos entre 0.32 y 1.58) son <strong>normales del proceso</strong>. No se identifican causas especiales — como desgaste súbito de herramienta o cambio de material — que estén afectando la precisión del corte.</p>
+            <p class="small text-muted mb-0">En la práctica, esto significa que no hace falta una intervención correctiva inmediata; basta con seguir monitoreando según el plan de muestreo.</p>
+          </div></div>
+        </div>
+
+        <!-- Calculadora -->
+        <div class="tab-pane fade" id="pane-calculadora">
+          <div class="card border-0 shadow-sm mb-4"><div class="card-body p-4">
+            <h2 class="h4 text-primary font-serif mb-2">Calculadora \(\bar{X}\) y \(R\)</h2>
+            <p class="text-muted small mb-0">Ingresa el tamaño de subgrupo \(n\), la cantidad de muestras y los valores de \(\bar{X}\) y \(R\) por muestra. Obtienes límites de control, procedimiento y gráficos.</p>
+          </div></div>
+
+          <div class="card border-0 shadow-sm calc-step-card mb-3"><div class="card-header bg-white py-3"><h3 class="h6 mb-0">Datos del control</h3></div><div class="card-body">
+            <div class="row g-3 small mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Tamaño subgrupo \(n\)</label>
+                <select class="form-select form-select-sm" id="spc-n">
+                  <option value="">Seleccionar…</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Número de muestras</label>
+                <div class="input-group input-group-sm">
+                  <input type="number" class="form-control" id="spc-num-samples" min="2" max="50" value="5" placeholder="0">
+                  <button type="button" class="btn btn-outline-secondary" id="spc-apply-count">Aplicar</button>
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm table-bordered mb-0">
+                <thead class="table-light"><tr><th>#</th><th>\(\bar{X}\)</th><th>\(R\)</th></tr></thead>
+                <tbody id="spc-sample-body"></tbody>
+              </table>
+            </div>
+          </div></div>
+
+          <div class="card border-0 shadow-sm mb-4"><div class="card-body">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="btn-spc-calc" class="btn btn-primary btn-sm"><i class="bi bi-calculator me-1"></i>Resolver</button>
+              <button type="button" id="btn-spc-example" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Cargar ejemplo corte de alambre</button>
+              <button type="button" id="btn-spc-clear" class="btn btn-outline-secondary btn-sm"><i class="bi bi-eraser me-1"></i>Limpiar</button>
+            </div>
+            <div id="spc-alerts" class="mt-3"></div>
+          </div></div>
+          <div id="spc-results" class="d-none"><div id="spc-results-container"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/layout.js" data-depth="2"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/cat-tips-data.js"></script>
+  <script src="../../assets/js/topic-cat-guide.js" data-cat-id="spc" data-depth="2"></script>
+  <script src="../../assets/js/glossary-data.js"></script>
+  <script src="../../assets/js/topic-glossary.js"></script>
+  <script src="../../assets/js/prog-calc-common.js"></script>
+  <script src="../../assets/js/spc-calc.js"></script>
+  <script src="../../assets/js/exercise-guide-spc.js"></script>
+  <script>
+    (function () {
+      var x = [3.25,3.11,3.22,3.39,3.07,2.86,3.05,2.65,3.02,2.85,2.83,2.97,3.11,2.83,3.12,2.86,2.86,2.74,3.13,2.89,2.65,3.28,2.94,2.64];
+      var r = [0.71,1.18,1.43,1.26,1.17,0.32,0.53,1.13,0.71,1.33,1.17,0.40,0.85,1.31,1.06,0.50,1.43,1.29,1.41,1.09,1.08,0.46,1.58,0.97];
+      var tb = document.getElementById('spc-exercise-data-body');
+      if (tb) {
+        var html = '';
+        for (var i = 0; i < x.length; i++) {
+          html += '<tr><td>' + (i + 1) + '</td><td>' + x[i].toFixed(2) + '</td><td>' + r[i].toFixed(2) + '</td></tr>';
+        }
+        tb.innerHTML = html;
+      }
+    })();
+  </script>
+</body>
+</html>

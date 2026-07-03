@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programación entera pura | Portafolio Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+  <div id="site-navbar"></div>
+
+  <header class="topic-hero">
+    <div class="container">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb mb-3">
+          <li class="breadcrumb-item"><a href="../../../index.html">Inicio</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Programación</a></li>
+          <li class="breadcrumb-item active">Entera pura</li>
+        </ol>
+      </nav>
+      <h1 class="display-6 fw-bold mb-2">Programación entera pura</h1>
+      <p class="lead mb-0 opacity-90">Variables enteras: unidades completas de producción (camisas, pantalones).</p>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="flex-grow-1 py-4">
+    <div class="container">
+      <ul class="nav nav-pills nav-fill flex-column flex-sm-row gap-2 mb-4" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pane-teoria" type="button"><i class="bi bi-book me-1"></i>Teoría</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-ejercicio" type="button"><i class="bi bi-pencil-square me-1"></i>Ejercicio resuelto</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-interpretacion" type="button"><i class="bi bi-chat-square-text me-1"></i>Interpretación</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-calculadora" type="button"><i class="bi bi-calculator me-1"></i>Calculadora</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="pane-teoria">
+          <div class="card border-0 shadow-sm mb-4"><div class="card-body p-4">
+            <h2 class="h4 text-primary font-serif mb-3">¿Qué es la programación entera pura?</h2>
+            <p>Las variables de decisión deben ser <strong>números enteros</strong> porque representan unidades indivisibles (prendas, vehículos, personas). Se resuelve graficando la región factible y evaluando los puntos enteros óptimos.</p>
+            <div class="callout callout-key"><div class="callout-title text-info"><i class="bi bi-lightbulb me-1"></i>Idea clave</div>
+            <p class="mb-0 small">Si el vértice óptimo del LP relajado ya es entero, esa es la solución entera óptima sin redondeo adicional.</p></div>
+          </div></div>
+          <div class="card border-0 shadow-sm"><div class="card-body p-4">
+            <h3 class="h5 text-primary mb-3">Formulación general del modelo</h3>
+            <p class="small mb-3">Con dos variables enteras \(x_1, x_2 \geq 0\):</p>
+            <p class="small fw-semibold mb-2">Función objetivo</p>
+            <div class="formula-box text-center py-3 mb-3">\[\max Z = c_1 x_1 + c_2 x_2\]</div>
+            <p class="small fw-semibold mb-2">Restricciones</p>
+            <div class="formula-stack mb-3">
+              <div class="formula-box text-center py-2 mb-2">\[a_1 x_1 + b_1 x_2 \leq \text{RHS}_1\]</div>
+              <div class="formula-box text-center py-2 mb-2">\[a_2 x_1 + b_2 x_2 \leq \text{RHS}_2\]</div>
+              <div class="formula-box text-center py-2 mb-2">\[a_3 x_1 + b_3 x_2 \leq \text{RHS}_3\]</div>
+              <div class="formula-box text-center py-2 mb-0">\[x_1, x_2 \in \mathbb{Z}_{\geq 0}\]</div>
+            </div>
+            <p class="small mb-0 text-muted">Se evalúan vértices y puntos enteros factibles. El caso numérico está en <strong>Ejercicio resuelto</strong>; los símbolos, en el <strong>glosario</strong>.</p>
+          </div></div>
+          <div data-glossary-id="prog-entera"></div>
+        </div>
+
+        <div class="tab-pane fade" id="pane-ejercicio">
+          <div class="card border-0 shadow-sm mb-4"><div class="card-body p-4">
+            <h2 class="h5 text-primary font-serif mb-2">Ejercicio resuelto — Taller textil</h2>
+            <p class="small text-muted mb-3">Maximizar ganancia con camisas (\(x_1\)) y pantalones (\(x_2\)) enteros:</p>
+            <div class="formula-box text-center py-2 mb-2">\[\max Z = 60x_1 + 50x_2\]</div>
+            <p class="small text-center mb-0">sujeto a \(x_1 + 2x_2 \leq 10\), \(2x_1 + x_2 \leq 11\), \(x_1 + x_2 \leq 9\), \(x_1, x_2 \geq 0\) enteros</p>
+          </div></div>
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="card border-0 shadow-sm exercise-guide-card sticky-top">
+                <div class="card-header bg-light py-3">
+                  <h2 class="h6 mb-0 fw-semibold"><i class="bi bi-graph-up me-2 text-primary"></i>Funciones del taller</h2>
+                  <p class="small text-muted mb-0 mt-1">Objetivo lineal + restricciones como desigualdades. El óptimo entero está en un vértice.</p>
+                </div>
+                <div class="card-body p-3">
+                  <div class="prog-ref-panel">
+                    <div class="prog-fn-card" data-ref="var-x1"><strong>x₁</strong> = camisas (entero)</div>
+                    <div class="prog-fn-card" data-ref="var-x2"><strong>x₂</strong> = pantalones (entero)</div>
+                    <div class="prog-fn-card prog-fn-card--obj" data-ref="obj"><strong>Max Z</strong> = \(60x_1 + 50x_2\)</div>
+                    <div class="prog-fn-card prog-fn-card--constraint" data-ref="r1">Tela: \(x_1 + 2x_2 \leq 10\)</div>
+                    <div class="prog-fn-card prog-fn-card--constraint" data-ref="r2">Tiempo: \(2x_1 + x_2 \leq 11\)</div>
+                    <div class="prog-fn-card prog-fn-card--constraint" data-ref="r3">Botones: \(x_1 + x_2 \leq 9\)</div>
+                    <div class="prog-fn-card prog-fn-card--constraint" data-ref="nn">\(x_1, x_2 \geq 0\) enteros</div>
+                    <div class="prog-fn-card" data-ref="vertex">Vértice clave: <strong>(4, 3)</strong></div>
+                    <div class="prog-fn-card" data-ref="v43">\(Z(4,3) = 390\)</div>
+                    <div class="prog-fn-card prog-fn-card--result" data-ref="result">Óptimo: 4 camisas · 3 pantalones</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-sm exercise-guide-panel sticky-top">
+                <div class="card-header bg-primary text-white py-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold">Guía paso a paso</span>
+                    <span class="small opacity-75" id="exercise-step-counter">Paso 1 de 8</span>
+                  </div>
+                  <div class="progress exercise-progress" style="height:4px">
+                    <div class="progress-bar bg-white" id="exercise-step-progress" style="width:12.5%"></div>
+                  </div>
+                </div>
+                <div class="card-body p-4">
+                  <div class="exercise-step-list mb-3" id="exercise-step-list"></div>
+                  <h3 class="h6 fw-semibold text-primary mb-3" id="exercise-step-title">Paso 1</h3>
+                  <div id="exercise-step-panel"></div>
+                  <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="exercise-prev" disabled>← Anterior</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="exercise-next">Siguiente →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="pane-interpretacion">
+          <div class="card border-0 shadow-sm"><div class="card-body p-4">
+            <h2 class="h4 text-primary font-serif mb-3">Interpretación</h2>
+            <p>El cuello de botella son <strong>tela</strong> y <strong>tiempo de costura</strong> (activos al 100%). Producir más camisas o pantalones requeriría más de alguno de esos recursos. Los botones sobran (2 cajas).</p>
+          </div></div>
+        </div>
+
+        <div class="tab-pane fade" id="pane-calculadora">
+          <div class="card border-0 shadow-sm mb-4"><div class="card-body p-4">
+            <h2 class="h4 text-primary font-serif mb-2">Calculadora entera pura</h2>
+            <p class="text-muted small mb-0">Max \(Z = c_1 x_1 + c_2 x_2\) con tres restricciones y variables enteras no negativas.</p>
+          </div></div>
+          <div class="card border-0 shadow-sm calc-step-card mb-3"><div class="card-body">
+            <div class="row g-3 small">
+              <div class="col-md-6"><label class="form-label fw-semibold">x₁</label><input class="form-control form-control-sm" id="ip-x-label" placeholder="Camisas"></div>
+              <div class="col-md-6"><label class="form-label fw-semibold">x₂</label><input class="form-control form-control-sm" id="ip-y-label" placeholder="Pantalones"></div>
+              <div class="col-6"><label class="form-label">c₁ ($)</label><input class="form-control form-control-sm" id="ip-c1" placeholder="0"></div>
+              <div class="col-6"><label class="form-label">c₂ ($)</label><input class="form-control form-control-sm" id="ip-c2" placeholder="0"></div>
+              <div class="col-12"><p class="fw-semibold mb-0">Restricción 1</p></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r1name" placeholder="Nombre"></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r1a" placeholder="0"></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r1b" placeholder="0"></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r1rhs" placeholder="0"></div>
+              <div class="col-12"><p class="fw-semibold mb-0">Restricción 2</p></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r2name" placeholder="Nombre"></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r2a" placeholder="0"></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r2b" placeholder="0"></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r2rhs" placeholder="0"></div>
+              <div class="col-12"><p class="fw-semibold mb-0">Restricción 3</p></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r3name" placeholder="Nombre"></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r3a" placeholder="0"></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r3b" placeholder="0"></div>
+              <div class="col-3"><input class="form-control form-control-sm" id="ip-r3rhs" placeholder="0"></div>
+            </div>
+          </div></div>
+          <div class="card border-0 shadow-sm mb-4"><div class="card-body">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="btn-ip-calc" class="btn btn-primary btn-sm"><i class="bi bi-calculator me-1"></i>Resolver</button>
+              <button type="button" id="btn-ip-example" class="btn btn-outline-secondary btn-sm"><i class="bi bi-download me-1"></i>Cargar ejemplo taller textil</button>
+              <button type="button" id="btn-ip-clear" class="btn btn-outline-secondary btn-sm"><i class="bi bi-eraser me-1"></i>Limpiar</button>
+            </div>
+            <div id="ip-alerts" class="mt-3"></div>
+          </div></div>
+          <div id="ip-results" class="d-none"><div id="ip-results-container"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../../assets/js/layout.js" data-depth="3"></script>
+  <script src="../../../assets/js/main.js"></script>
+  <script src="../../../assets/js/cat-tips-data.js"></script>
+  <script src="../../../assets/js/topic-cat-guide.js" data-cat-id="prog-entera" data-depth="3"></script>
+  <script src="../../../assets/js/glossary-data.js"></script>
+  <script src="../../../assets/js/topic-glossary.js"></script>
+  <script src="../../../assets/js/prog-calc-common.js"></script>
+  <script src="../../../assets/js/prog-integer.js"></script>
+  <script src="../../../assets/js/exercise-guide-integer.js"></script>
+</body>
+</html>

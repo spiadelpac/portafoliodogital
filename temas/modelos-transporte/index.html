@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modelos de Transporte — teoría, ejercicio guiado y calculadora">
+  <title>Modelos de Transporte | Portafolio Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+  <div id="site-navbar"></div>
+
+  <header class="topic-hero">
+    <div class="container">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb mb-3">
+          <li class="breadcrumb-item"><a href="../../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active">Modelos de Transporte</li>
+        </ol>
+      </nav>
+      <h1 class="display-6 fw-bold mb-2">Modelos de Transporte</h1>
+      <p class="lead mb-0 opacity-90">Distribución óptima de mercancía entre orígenes y destinos, con métodos Vogel, salto de piedra y asignación de recursos.</p>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="flex-grow-1 py-4">
+    <div class="container">
+
+      <ul class="nav nav-pills nav-fill flex-column flex-sm-row gap-2 mb-4" id="topicTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-teoria" data-bs-toggle="pill" data-bs-target="#pane-teoria" type="button" role="tab">
+            <i class="bi bi-book me-1"></i>Teoría
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-ejercicio" data-bs-toggle="pill" data-bs-target="#pane-ejercicio" type="button" role="tab">
+            <i class="bi bi-pencil-square me-1"></i>Ejercicio resuelto
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-interpretacion" data-bs-toggle="pill" data-bs-target="#pane-interpretacion" type="button" role="tab">
+            <i class="bi bi-chat-square-text me-1"></i>Interpretación
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-calculadora" data-bs-toggle="pill" data-bs-target="#pane-calculadora" type="button" role="tab">
+            <i class="bi bi-calculator me-1"></i>Calculadora
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content" id="topicTabContent">
+
+        <!-- TEORÍA -->
+        <div class="tab-pane fade show active" id="pane-teoria" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h2 class="h4 text-primary font-serif mb-3">¿Qué es un modelo de transporte?</h2>
+                  <p>El <strong>modelo de transporte</strong> distribuye un producto desde varios <em>orígenes</em> (con oferta limitada) hacia varios <em>destinos</em> (con demanda conocida), minimizando costo o maximizando ganancia.</p>
+                  <div class="callout callout-key">
+                    <div class="callout-title text-info"><i class="bi bi-lightbulb me-1"></i>Idea clave</div>
+                    <p class="mb-0 small">Cada origen debe agotar su oferta y cada destino debe cubrir su demanda. Si oferta total = demanda total, el modelo está balanceado.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h3 class="h5 text-primary mb-3">Formulación general</h3>
+                  <p class="small mb-2"><strong>Variables:</strong> $X_{ij}$ = cantidad enviada del origen $i$ al destino $j$.</p>
+                  <p class="small mb-2"><strong>Objetivo (maximización):</strong> Max $Z = \sum_i \sum_j c_{ij} X_{ij}$</p>
+                  <p class="small mb-2"><strong>Oferta:</strong> $\sum_j X_{ij} = a_i$ para cada origen $i$.</p>
+                  <p class="small mb-0"><strong>Demanda:</strong> $\sum_i X_{ij} = b_j$ para cada destino $j$.</p>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h3 class="h5 text-primary mb-3">Métodos de solución</h3>
+                  <ul class="mb-0">
+                    <li class="mb-2"><strong>Vogel (VAM):</strong> obtiene una solución inicial usando penalizaciones por fila y columna.</li>
+                    <li class="mb-2"><strong>Salto de piedra:</strong> verifica optimalidad evaluando celdas vacías (índices de mejora).</li>
+                    <li><strong>Asignación:</strong> caso especial cuando hay un recurso por fila y una tarea por columna ($Y_{ij} \in \{0,1\}$).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h3 class="h6 text-uppercase text-muted mb-3">Maximización → minimización</h3>
+                  <div class="formula-box text-center mb-0">
+                    $$\text{Costo} = \max(c_{ij}) - c_{ij}$$
+                    <p class="small text-muted mt-2 mb-0">Convierte ganancias en costos de oportunidad</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                  <h3 class="h6 text-uppercase text-muted mb-2">Aplicación en Limón</h3>
+                  <ul class="small mb-0">
+                    <li>Distribución desde bodegas portuarias</li>
+                    <li>Asignación de camiones a rutas</li>
+                    <li>Optimización logística regional</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div data-glossary-id="transporte"></div>
+        </div>
+
+        <!-- EJERCICIO RESUELTO -->
+        <div class="tab-pane fade" id="pane-ejercicio" role="tabpanel">
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+              <h2 class="h4 text-primary font-serif mb-2">Ejercicio base — Mercancía en Limón</h2>
+              <p class="text-muted mb-0 small">Distribución desde Moín, Cieneguita y Liverpool hacia cuatro centros. Sigue la guía paso a paso; al pasar el mouse verás resaltados los datos usados.</p>
+            </div>
+          </div>
+
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-5">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light fw-semibold small">Datos del ejercicio</div>
+                <div class="card-body p-3">
+                  <p class="small text-muted mb-2">Todas las cantidades están en <strong>toneladas</strong>. Ganancias en miles de colones por tonelada.</p>
+                  <p class="small fw-semibold mb-1">Oferta</p>
+                  <table class="table table-bordered table-sm mb-3 ref-supply">
+                    <tbody>
+                      <tr><td>O1 Moín</td><td class="hl-vector ref-supply" data-s-row="0">120</td></tr>
+                      <tr><td>O2 Cieneguita</td><td class="hl-vector ref-supply" data-s-row="1">100</td></tr>
+                      <tr><td>O3 Liverpool</td><td class="hl-vector ref-supply" data-s-row="2">80</td></tr>
+                    </tbody>
+                  </table>
+
+                  <p class="small fw-semibold mb-1">Demanda</p>
+                  <table class="table table-bordered table-sm mb-3">
+                    <tbody>
+                      <tr>
+                        <td>D1 Limón Centro</td><td class="hl-vector ref-demand" data-d-col="0">70</td>
+                        <td>D2 Siquirres</td><td class="hl-vector ref-demand" data-d-col="1">90</td>
+                      </tr>
+                      <tr>
+                        <td>D3 Guápiles</td><td class="hl-vector ref-demand" data-d-col="2">80</td>
+                        <td>D4 Talamanca</td><td class="hl-vector ref-demand" data-d-col="3">60</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <p class="small fw-semibold mb-1">Matriz de ganancia (miles ₡ por tonelada)</p>
+                  <div class="table-responsive mb-0">
+                    <table class="table table-bordered table-sm ref-profit ref-matrix">
+                      <thead class="table-light">
+                        <tr><th>Desde \ Hacia</th>
+                          <th data-col="0">Limón C.</th><th data-col="1">Siquirres</th><th data-col="2">Guápiles</th><th data-col="3">Talamanca</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Moín</td>
+                          <td class="hl-matrix" data-t-row="0" data-t-col="0" data-max-profit="1">16</td><td class="hl-matrix" data-t-row="0" data-t-col="1">11</td>
+                          <td class="hl-matrix" data-t-row="0" data-t-col="2">8</td><td class="hl-matrix" data-t-row="0" data-t-col="3">5</td></tr>
+                        <tr><td>Cieneguita</td>
+                          <td class="hl-matrix" data-t-row="1" data-t-col="0">15</td><td class="hl-matrix" data-t-row="1" data-t-col="1">12</td>
+                          <td class="hl-matrix" data-t-row="1" data-t-col="2">9</td><td class="hl-matrix" data-t-row="1" data-t-col="3">6</td></tr>
+                        <tr><td>Liverpool</td>
+                          <td class="hl-matrix" data-t-row="2" data-t-col="0">14</td><td class="hl-matrix" data-t-row="2" data-t-col="1">13</td>
+                          <td class="hl-matrix" data-t-row="2" data-t-col="2">10</td><td class="hl-matrix" data-t-row="2" data-t-col="3">7</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div id="exercise-ref-arrow" class="table-transform-arrow d-none" aria-hidden="true">
+                    <i class="bi bi-arrow-down-short"></i>
+                    <span>Restar cada ganancia de 16</span>
+                  </div>
+
+                  <div id="exercise-ref-cost" class="d-none">
+                    <p class="small fw-semibold mb-1">Costo de oportunidad (16 − ganancia)</p>
+                    <div class="table-responsive mb-3">
+                      <table class="table table-bordered table-sm ref-cost ref-matrix">
+                        <thead class="table-light">
+                          <tr><th>Desde \ Hacia</th><th data-col="0">D1</th><th data-col="1">D2</th><th data-col="2">D3</th><th data-col="3">D4</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td>Moín</td><td class="hl-matrix" data-t-row="0" data-t-col="0">0</td><td class="hl-matrix" data-t-row="0" data-t-col="1">5</td><td class="hl-matrix" data-t-row="0" data-t-col="2">8</td><td class="hl-matrix" data-t-row="0" data-t-col="3">11</td></tr>
+                          <tr><td>Cieneguita</td><td class="hl-matrix" data-t-row="1" data-t-col="0">1</td><td class="hl-matrix" data-t-row="1" data-t-col="1">4</td><td class="hl-matrix" data-t-row="1" data-t-col="2">7</td><td class="hl-matrix" data-t-row="1" data-t-col="3">10</td></tr>
+                          <tr><td>Liverpool</td><td class="hl-matrix" data-t-row="2" data-t-col="0">2</td><td class="hl-matrix" data-t-row="2" data-t-col="1">3</td><td class="hl-matrix" data-t-row="2" data-t-col="2">6</td><td class="hl-matrix" data-t-row="2" data-t-col="3">9</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div id="exercise-ref-solution" class="d-none">
+                    <p class="small fw-semibold mb-1">Asignación Vogel</p>
+                    <div class="table-responsive mb-3">
+                      <table class="table table-bordered table-sm ref-solution ref-matrix">
+                        <thead class="table-light">
+                          <tr><th>Desde \ Hacia</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td>Moín</td><td class="hl-matrix" data-t-row="0" data-t-col="0">70</td><td class="hl-matrix" data-t-row="0" data-t-col="1">50</td><td class="hl-matrix" data-t-row="0" data-t-col="2">—</td><td class="hl-matrix" data-t-row="0" data-t-col="3">—</td></tr>
+                          <tr><td>Cieneguita</td><td class="hl-matrix" data-t-row="1" data-t-col="0">—</td><td class="hl-matrix" data-t-row="1" data-t-col="1">40</td><td class="hl-matrix" data-t-row="1" data-t-col="2">60</td><td class="hl-matrix" data-t-row="1" data-t-col="3">—</td></tr>
+                          <tr><td>Liverpool</td><td class="hl-matrix" data-t-row="2" data-t-col="0">—</td><td class="hl-matrix" data-t-row="2" data-t-col="1">—</td><td class="hl-matrix" data-t-row="2" data-t-col="2">20</td><td class="hl-matrix" data-t-row="2" data-t-col="3">60</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div id="exercise-ref-assign" class="d-none">
+                    <p class="small fw-semibold mb-1">Rendimiento camiones por ruta</p>
+                    <div class="table-responsive">
+                      <table class="table table-bordered table-sm ref-assign ref-matrix">
+                        <thead class="table-light">
+                          <tr><th>Camión \ Ruta</th><th>Limón C.</th><th>Siquirres</th><th>Guápiles</th><th>Talamanca</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td>C1</td><td class="hl-matrix" data-t-row="0" data-t-col="0">90</td><td class="hl-matrix" data-t-row="0" data-t-col="1">75</td><td class="hl-matrix" data-t-row="0" data-t-col="2">70</td><td class="hl-matrix" data-t-row="0" data-t-col="3">60</td></tr>
+                          <tr><td>C2</td><td class="hl-matrix" data-t-row="1" data-t-col="0">80</td><td class="hl-matrix" data-t-row="1" data-t-col="1">88</td><td class="hl-matrix" data-t-row="1" data-t-col="2">82</td><td class="hl-matrix" data-t-row="1" data-t-col="3">74</td></tr>
+                          <tr><td>C3</td><td class="hl-matrix" data-t-row="2" data-t-col="0">70</td><td class="hl-matrix" data-t-row="2" data-t-col="1">78</td><td class="hl-matrix" data-t-row="2" data-t-col="2">92</td><td class="hl-matrix" data-t-row="2" data-t-col="3">85</td></tr>
+                          <tr><td>C4</td><td class="hl-matrix" data-t-row="3" data-t-col="0">75</td><td class="hl-matrix" data-t-row="3" data-t-col="1">80</td><td class="hl-matrix" data-t-row="3" data-t-col="2">86</td><td class="hl-matrix" data-t-row="3" data-t-col="3">95</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-sm exercise-guide-panel sticky-top">
+                <div class="card-header bg-primary text-white py-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold">Guía de resolución paso a paso</span>
+                    <span class="small opacity-75" id="exercise-step-counter">Paso 1 de 8</span>
+                  </div>
+                  <div class="progress exercise-progress" style="height:4px">
+                    <div class="progress-bar bg-white" id="exercise-step-progress" style="width:12.5%"></div>
+                  </div>
+                </div>
+                <div class="card-body p-4">
+                  <div class="exercise-step-list mb-3" id="exercise-step-list"></div>
+                  <h3 class="h6 fw-semibold text-primary mb-3" id="exercise-step-title">Paso 1</h3>
+                  <div id="exercise-step-panel"></div>
+                  <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="exercise-prev" disabled>← Anterior</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="exercise-next">Siguiente →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERPRETACIÓN -->
+        <div class="tab-pane fade" id="pane-interpretacion" role="tabpanel">
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+              <h2 class="h4 text-primary font-serif mb-4">Interpretación y conclusiones</h2>
+              <div class="accordion" id="interpretAccordion">
+                <div class="accordion-item border-0 shadow-sm mb-3">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#int-transporte">
+                      <i class="bi bi-truck text-primary me-2"></i>Modelo de transporte
+                    </button>
+                  </h3>
+                  <div id="int-transporte" class="accordion-collapse collapse show" data-bs-parent="#interpretAccordion">
+                    <div class="accordion-body">
+                      <p>El modelo balanceado permite distribuir las 300 toneladas sin excedentes ni faltantes. Vogel asigna prioritariamente rutas de alta ganancia: Moín → Limón Centro (16), luego Moín → Siquirres (11), etc.</p>
+                      <p class="mb-0"><strong>Ganancia máxima: 3 310 000 colones.</strong> El salto de piedra confirma optimalidad; los índices cero indican rutas alternativas equivalentes.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item border-0 shadow-sm mb-3">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#int-camiones">
+                      <i class="bi bi-signpost-split text-success me-2"></i>Asignación de camiones
+                    </button>
+                  </h3>
+                  <div id="int-camiones" class="accordion-collapse collapse" data-bs-parent="#interpretAccordion">
+                    <div class="accordion-body">
+                      <p>Cada camión cubre exactamente una ruta. La asignación óptima aprovecha las fortalezas de cada unidad: Camión 1 en Limón Centro (90), Camión 2 en Siquirres (88), Camión 3 en Guápiles (92) y Camión 4 en Talamanca (95).</p>
+                      <p class="mb-0"><strong>Rendimiento total máximo: 365.</strong></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card border-success border-2 shadow-sm">
+            <div class="card-body p-4">
+              <h3 class="h5 text-success mb-3"><i class="bi bi-check2-circle me-2"></i>Conclusión general</h3>
+              <p class="lead mb-0">La logística en Limón puede maximizar ganancia en transporte (<strong>3,31 millones ₡</strong>) y rendimiento de flota (<strong>365</strong>) aplicando modelos cuantitativos de transporte y asignación.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CALCULADORA -->
+        <div class="tab-pane fade" id="pane-calculadora" role="tabpanel">
+
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+              <h2 class="h4 text-primary font-serif mb-2">Calculadora interactiva</h2>
+              <p class="text-muted mb-3 small">Resuelve problemas de <strong>transporte</strong> (Vogel) y de <strong>asignación</strong> (camiones a rutas). Ingresa tus datos, pulsa <em>Resolver</em> y revisa el procedimiento paso a paso.</p>
+              <ul class="nav nav-pills calc-subnav" id="calcSubNav" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="calc-sub-transport" data-bs-toggle="pill" data-bs-target="#calc-pane-transport" type="button" role="tab">
+                    <i class="bi bi-truck me-1"></i>Modelo de transporte
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="calc-sub-assign" data-bs-toggle="pill" data-bs-target="#calc-pane-assign" type="button" role="tab">
+                    <i class="bi bi-signpost-split me-1"></i>Asignación de camiones
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tab-content" id="calcSubContent">
+
+            <!-- ===== TRANSPORTE ===== -->
+            <div class="tab-pane fade show active" id="calc-pane-transport" role="tabpanel">
+
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h3 class="h6 fw-semibold mb-2"><i class="bi bi-question-circle text-primary me-2"></i>¿Qué datos ingresar?</h3>
+                  <div class="row g-3 small text-muted">
+                    <div class="col-md-4">
+                      <p class="mb-1 fw-semibold text-dark">Orígenes (filas)</p>
+                      <p class="mb-0">Nombre de cada bodega y su <strong>oferta</strong> en toneladas (o la unidad del ejercicio).</p>
+                    </div>
+                    <div class="col-md-4">
+                      <p class="mb-1 fw-semibold text-dark">Destinos (columnas)</p>
+                      <p class="mb-0">Nombre de cada centro y su <strong>demanda</strong>. La suma de ofertas debe igualar la suma de demandas.</p>
+                    </div>
+                    <div class="col-md-4">
+                      <p class="mb-1 fw-semibold text-dark">Ganancia por unidad</p>
+                      <p class="mb-0">En la tabla <em>Desde → Hacia</em>, ingresa la ganancia (miles ₡) de enviar 1 unidad por cada ruta.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm mb-3 calc-step-card">
+                <div class="card-header bg-white py-3">
+                  <h3 class="h6 mb-0 fw-semibold">Paso 1. Dimensiones del problema</h3>
+                </div>
+                <div class="card-body">
+                  <p class="small text-muted mb-3">Indica cuántos orígenes y destinos tiene tu ejercicio. Las tablas se generan automáticamente; usa <strong>Actualizar tablas</strong> solo si cambias las dimensiones.</p>
+                  <div class="row g-3 align-items-end">
+                    <div class="col-sm-3">
+                      <label for="trans-num-origins" class="form-label small fw-semibold">Orígenes</label>
+                      <input type="number" class="form-control form-control-sm" id="trans-num-origins" min="2" max="6" value="3">
+                    </div>
+                    <div class="col-sm-3">
+                      <label for="trans-num-dests" class="form-label small fw-semibold">Destinos</label>
+                      <input type="number" class="form-control form-control-sm" id="trans-num-dests" min="2" max="6" value="4">
+                    </div>
+                    <div class="col-sm-6">
+                      <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-trans-resize">
+                        <i class="bi bi-arrow-repeat me-1"></i>Actualizar tablas
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm mb-3 calc-step-card">
+                <div class="card-header bg-white py-3">
+                  <h3 class="h6 mb-0 fw-semibold">Paso 2. Datos del modelo</h3>
+                </div>
+                <div class="card-body" id="transport-data-container"></div>
+              </div>
+
+              <div class="card border-0 shadow-sm mb-4 calc-step-card">
+                <div class="card-header bg-white py-3">
+                  <h3 class="h6 mb-0 fw-semibold">Paso 3. Resolver y revisar procedimiento</h3>
+                </div>
+                <div class="card-body">
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" id="btn-trans-calculate" class="btn btn-primary btn-sm">
+                      <i class="bi bi-calculator me-1"></i>Resolver
+                    </button>
+                    <button type="button" id="btn-trans-example" class="btn btn-outline-secondary btn-sm">
+                      <i class="bi bi-download me-1"></i>Cargar ejemplo Limón
+                    </button>
+                    <button type="button" id="btn-trans-clear" class="btn btn-outline-secondary btn-sm">
+                      <i class="bi bi-eraser me-1"></i>Limpiar datos
+                    </button>
+                  </div>
+                  <div id="transport-alerts" class="mt-3"></div>
+                </div>
+              </div>
+
+              <div id="transport-results" class="d-none">
+                <div id="transport-results-container"></div>
+              </div>
+            </div>
+
+            <!-- ===== ASIGNACIÓN ===== -->
+            <div class="tab-pane fade" id="calc-pane-assign" role="tabpanel">
+
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <h3 class="h6 fw-semibold mb-2"><i class="bi bi-question-circle text-primary me-2"></i>¿Qué datos ingresar?</h3>
+                  <p class="small text-muted mb-2">En un problema de <strong>asignación</strong>, cada <em>recurso</em> (camión) se asigna a exactamente una <em>tarea</em> (ruta), y cada ruta recibe un solo camión. La matriz debe ser cuadrada: mismo número de filas y columnas.</p>
+                  <ul class="small text-muted mb-0 ps-3">
+                    <li><strong>Filas:</strong> camiones o recursos disponibles.</li>
+                    <li><strong>Columnas:</strong> rutas o tareas a cubrir.</li>
+                    <li><strong>Valores:</strong> rendimiento, puntaje o beneficio de asignar el camión <em>i</em> a la ruta <em>j</em> (números positivos; a mayor valor, mejor).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm mb-3 calc-step-card">
+                <div class="card-header bg-white py-3">
+                  <h3 class="h6 mb-0 fw-semibold">Paso 1. Tamaño de la matriz</h3>
+                </div>
+                <div class="card-body">
+                  <p class="small text-muted mb-3">Indica cuántos camiones y rutas hay (deben ser iguales). La matriz se genera automáticamente; usa <strong>Actualizar matriz</strong> solo si cambias el tamaño.</p>
+                  <div class="row g-3 align-items-end">
+                    <div class="col-sm-3">
+                      <label for="assign-n" class="form-label small fw-semibold">Camiones / rutas</label>
+                      <input type="number" class="form-control form-control-sm" id="assign-n" min="2" max="6" value="4">
+                    </div>
+                    <div class="col-sm-6">
+                      <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-assign-resize">
+                        <i class="bi bi-arrow-repeat me-1"></i>Actualizar matriz
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm mb-3 calc-step-card">
+                <div class="card-header bg-white py-3">
+                  <h3 class="h6 mb-0 fw-semibold">Paso 2. Matriz de rendimiento</h3>
+                </div>
+                <div class="card-body" id="assign-data-container"></div>
+              </div>
+
+              <div class="card border-0 shadow-sm mb-4 calc-step-card">
+                <div class="card-header bg-white py-3">
+                  <h3 class="h6 mb-0 fw-semibold">Paso 3. Resolver y revisar procedimiento</h3>
+                </div>
+                <div class="card-body">
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" id="btn-assign-calculate" class="btn btn-primary btn-sm">
+                      <i class="bi bi-calculator me-1"></i>Resolver
+                    </button>
+                    <button type="button" id="btn-assign-example" class="btn btn-outline-secondary btn-sm">
+                      <i class="bi bi-download me-1"></i>Cargar ejemplo camiones Limón
+                    </button>
+                    <button type="button" id="btn-assign-clear" class="btn btn-outline-secondary btn-sm">
+                      <i class="bi bi-eraser me-1"></i>Limpiar datos
+                    </button>
+                  </div>
+                  <div id="assign-alerts" class="mt-3"></div>
+                </div>
+              </div>
+
+              <div id="assign-results" class="d-none">
+                <div id="assign-results-container"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/layout.js" data-depth="2"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/cat-tips-data.js"></script>
+  <script src="../../assets/js/topic-cat-guide.js" data-cat-id="transporte" data-depth="2"></script>
+  <script src="../../assets/js/glossary-data.js"></script>
+  <script src="../../assets/js/topic-glossary.js"></script>
+  <script src="../../assets/js/exercise-guide-transport.js"></script>
+  <script src="../../assets/js/transport.js"></script>
+</body>
+</html>
